@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251a">
+  <meta name="description" content="Catalogue THE DISPENSER — Fleurs CBD et résines CBD.">
+  <title>Catalogue — THE DISPENSER</title>
+  <link rel="stylesheet" href="style.css?v=2">
+
+  <style>
+    .catalogue-hero {
+      padding: 105px 7% 85px;
+      text-align: center;
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .catalogue-hero h1 {
+      font: 400 clamp(48px, 7vw, 78px)/1 var(--title);
+      margin: 12px 0 18px;
+    }
+
+    .catalogue-hero p {
+      max-width: 580px;
+      margin: auto;
+      color: #c1c9c0;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .catalogue-main {
+      padding: 75px 7% 100px;
+      min-height: 460px;
+    }
+
+    .catalogue-controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 auto 38px;
+    }
+
+    .category-button {
+      padding: 13px 22px;
+      border: 1px solid rgba(16,37,26,.35);
+      background: transparent;
+      color: var(--forest);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .category-button[aria-pressed="true"],
+    .category-button:hover {
+      background: var(--forest);
+      color: var(--cream);
+      border-color: var(--forest);
+    }
+
+    .catalogue-empty {
+      max-width: 650px;
+      margin: auto;
+      padding: 55px 25px;
+      text-align: center;
+      border: 1px solid rgba(16,37,26,.13);
+      background: #f8f6ef;
+    }
+
+    .catalogue-empty .symbol {
+      color: var(--gold);
+      font: 36px var(--title);
+      margin-bottom: 12px;
+    }
+
+    .catalogue-empty h2 {
+      font: 500 34px var(--title);
+      margin-bottom: 12px;
+    }
+
+    .catalogue-empty p {
+      color: #687269;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    @media(max-width:700px) {
+      .catalogue-hero {
+        padding: 80px 8% 65px;
+      }
+
+      .catalogue-main {
+        padding: 55px 22px 75px;
+      }
+
+      .category-button {
+        flex: 1 1 145px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    THE DISPENSER — CBD CULTURE &amp; SÉLECTION
+  </div>
+
+  <header class="site-header">
+
+    <a href="index.html#accueil" class="brand">
+      <span class="brand-mark">✳</span>
+      THE DISPENSER
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="index.html#univers">Notre univers</a>
+      <a href="index.html#engagements">Engagements</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <a href="index.html#contact" class="header-cta">
+      Contact
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      type="button">☰</button>
+
+  </header>
+
+  <main>
+
+    <section class="catalogue-hero">
+      <span class="section-eyebrow">L'UNIVERS THE DISPENSER</span>
+      <h1>Le catalogue</h1>
+      <p>
+        Retrouvez nos deux univers : fleurs CBD et résines CBD.
+        Les références seront présentées ici avec leurs informations détaillées.
+      </p>
+    </section>
+
+    <section class="catalogue-main">
+
+      <div class="catalogue-controls">
+        <button class="category-button"
+          type="button"
+          data-category="all"
+          aria-pressed="true">
+          Tout voir
+        </button>
+
+        <button class="category-button"
+          type="button"
+          data-category="fleurs"
+          aria-pressed="false">
+          Fleurs CBD
+        </button>
+
+        <button class="category-button"
+          type="button"
+          data-category="resines"
+          aria-pressed="false">
+          Résines CBD
+        </button>
+      </div>
+
+      <div class="catalogue-empty" aria-live="polite">
+        <div class="symbol">✳</div>
+        <h2>Le catalogue se prépare</h2>
+        <p id="catalogue-message">
+          Les premières références seront bientôt présentées ici.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">THE DISPENSER ✳</div>
+
+      <p>
+        © <span data-year></span>
+        THE DISPENSER — Tous droits réservés.
+      </p>
+
+      <div class="footer-links">
+        <a href="index.html#univers">Notre univers</a>
+        <a href="index.html#accueil">Accueil</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    const categoryButtons =
+      document.querySelectorAll("[data-category]");
+
+    const message =
+      document.getElementById("catalogue-message");
+
+    const messages = {
+      all: "Les premières références seront bientôt présentées ici.",
+      fleurs: "La sélection de fleurs CBD sera présentée ici prochainement.",
+      resines: "La sélection de résines CBD sera présentée ici prochainement."
+    };
+
+    categoryButtons.forEach(button => {
+      button.addEventListener("click", () => {
+
+        categoryButtons.forEach(item => {
+          item.setAttribute("aria-pressed", "false");
+        });
+
+        button.setAttribute("aria-pressed", "true");
+
+        message.textContent =
+          messages[button.dataset.category];
+
+      });
+    });
+  </script>
+
+</body>
+</html>
