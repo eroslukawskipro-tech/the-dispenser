@@ -653,3 +653,36 @@ footer a {
     width: 92%;
   }
 }
+.collection-visual {
+  position: relative;
+  min-height: 260px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  background-color: #203b29;
+}
+
+.collection-visual span {
+  color: rgba(255,255,255,.75);
+  font-family: var(--font-title);
+  font-size: 30px;
+}
+
+.visual-flower {
+  background: linear-gradient(145deg, #63714b, #1b3021 70%);
+}
+
+.visual-resin {
+  background: linear-gradient(145deg, #89704a, #302719 75%);
+}
+
+.visual-oil {
+  background: linear-gradient(145deg, #9b9665, #34432c 75%);
+}
+
+@media (max-width: 650px) {
+  .collection-visual {
+    min-height: 220px;
+  }
+}
