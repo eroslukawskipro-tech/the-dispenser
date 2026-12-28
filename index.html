@@ -12,52 +12,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Version modifiée pour forcer le rechargement du CSS -->
   <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
-
   <div class="announcement">
     THE DISPENSER — CBD CULTURE &amp; SÉLECTION
   </div>
 
   <header class="site-header">
-    <a href="#accueil" class="brand">
+    <a href="index.html#accueil" class="brand">
       <span class="brand-mark">✳</span>
       THE DISPENSER
     </a>
 
     <nav class="main-nav" id="main-nav">
-      <a href="#accueil">Accueil</a>
-      <a href="#collection">Collection</a>
-      <a href="#univers">Notre univers</a>
-      <a href="#engagements">Engagements</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html#accueil">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="index.html#univers">Notre univers</a>
+      <a href="index.html#engagements">Engagements</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
 
-    <a href="#collection" class="header-cta">Découvrir</a>
+    <a href="catalogue.html" class="header-cta">Découvrir</a>
 
-    <button
-      class="menu-toggle"
-      id="menu-toggle"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false"
-      type="button"
-    >
+    <button class="menu-toggle" id="menu-toggle"
+      aria-label="Ouvrir le menu" aria-expanded="false" type="button">
       ☰
     </button>
   </header>
 
   <main>
-
     <section class="hero" id="accueil">
       <div class="hero-shade"></div>
 
       <div class="hero-inner">
-        <span class="hero-eyebrow">
-          CULTURE DU CHANVRE · SÉLECTION CBD
-        </span>
+        <span class="hero-eyebrow">CULTURE DU CHANVRE · SÉLECTION CBD</span>
 
         <h1>UNE AUTRE<br>VISION DU<br><em>VERT.</em></h1>
 
@@ -66,8 +56,8 @@
           une esthétique naturelle et une sélection pensée avec exigence.
         </p>
 
-        <a href="#collection" class="button">
-          DÉCOUVRIR LA COLLECTION →
+        <a href="catalogue.html" class="button">
+          DÉCOUVRIR LE CATALOGUE →
         </a>
 
         <p class="hero-footnote">
@@ -91,56 +81,6 @@
       </p>
     </section>
 
-    <section class="collection" id="collection">
-      <div class="collection-header">
-        <span class="section-eyebrow">NOTRE SÉLECTION</span>
-        <h2 class="section-heading">L'univers du chanvre</h2>
-      </div>
-
-      <div class="collection-grid">
-
-        <article class="collection-card">
-          <div class="collection-visual visual-flower">
-            <span>01</span>
-          </div>
-          <div class="collection-card-content">
-            <h3>Fleurs</h3>
-            <p>
-              Une sélection de variétés de chanvre présentées
-              avec soin et transparence.
-            </p>
-          </div>
-        </article>
-
-        <article class="collection-card">
-          <div class="collection-visual visual-resin">
-            <span>02</span>
-          </div>
-          <div class="collection-card-content">
-            <h3>Résines</h3>
-            <p>
-              Un univers de textures, de profils et de savoir-faire
-              autour du chanvre.
-            </p>
-          </div>
-        </article>
-
-        <article class="collection-card">
-          <div class="collection-visual visual-oil">
-            <span>03</span>
-          </div>
-          <div class="collection-card-content">
-            <h3>Huiles</h3>
-            <p>
-              Une présentation claire des produits et de leurs
-              caractéristiques.
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
     <section class="manifesto">
       <div class="manifesto-image"></div>
 
@@ -154,15 +94,19 @@
           des inspirations naturelles, une direction artistique
           épurée et une attention portée à chaque détail.
         </p>
+
+        <a href="catalogue.html" class="button">
+          EXPLORER LE CATALOGUE →
+        </a>
       </div>
     </section>
 
     <section class="commitments" id="engagements">
       <span class="section-eyebrow">NOS ENGAGEMENTS</span>
+
       <h2 class="section-heading">Nos valeurs essentielles</h2>
 
       <div class="commitments-grid">
-
         <article class="commitment-item">
           <div class="icon">✳</div>
           <h3>Authenticité</h3>
@@ -189,31 +133,35 @@
             et la conformité des produits.
           </p>
         </article>
-
       </div>
     </section>
 
     <section class="contact" id="contact">
       <span class="section-eyebrow">RESTONS EN CONTACT</span>
+
       <h2>Bienvenue dans notre univers.</h2>
+
       <p>Une question sur THE DISPENSER ? Contactez-nous.</p>
+
       <a class="button" href="mailto:contact@thedispenser.fr">
         NOUS CONTACTER →
       </a>
     </section>
-
   </main>
 
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">THE DISPENSER ✳</div>
 
-      <p>© <span data-year></span> THE DISPENSER — Tous droits réservés.</p>
+      <p>
+        © <span data-year></span>
+        THE DISPENSER — Tous droits réservés.
+      </p>
 
       <div class="footer-links">
-        <a href="#univers">Notre univers</a>
-        <a href="#collection">Collection</a>
-        <a href="#contact">Contact</a>
+        <a href="index.html#univers">Notre univers</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="index.html#contact">Contact</a>
       </div>
     </div>
   </footer>
