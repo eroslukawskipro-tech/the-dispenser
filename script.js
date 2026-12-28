@@ -1,18 +1,41 @@
 
-const toggle = document.getElementById("menu-toggle");
-const nav = document.getElementById("main-nav");
+document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.getElementById("menu-toggle");
+  const mainNav = document.getElementById("main-nav");
 
-toggle?.addEventListener("click", () => {
-  nav?.classList.toggle("active");
-  toggle.setAttribute(
-    "aria-expanded",
-    String(nav?.classList.contains("active"))
-  );
-});
+  // MENU MOBILE
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("active");
 
-nav?.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    nav.classList.remove("active");
-    toggle?.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Fermer le menu" : "Ouvrir le menu"
+      );
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+      });
+    });
+
+    document.addEventListener("click", event => {
+      if (
+        !mainNav.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        mainNav.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // ANNÉE AUTOMATIQUE SI UN ÉLÉMENT EST AJOUTÉ PLUS TARD
+  document.querySelectorAll("[data-year]").forEach(element => {
+    element.textContent = new Date().getFullYear();
   });
 });
