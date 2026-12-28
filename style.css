@@ -1,4 +1,5 @@
 
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
@@ -36,6 +37,10 @@ a {
   text-decoration: none;
 }
 
+button {
+  font-family: inherit;
+}
+
 /* BANDEAU */
 
 .announcement {
@@ -55,21 +60,21 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  min-height: 88px;
+  min-height: 82px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 25px;
   background: rgba(243, 240, 232, .97);
-  border-bottom: 1px solid rgba(16, 37, 26, .12);
-  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(16, 37, 26, .10);
+  backdrop-filter: blur(14px);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   white-space: nowrap;
   font-family: var(--title);
   font-size: 27px;
@@ -79,30 +84,47 @@ a {
 
 .brand-mark {
   color: var(--gold);
-  font-size: 28px;
+  font-size: 27px;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(16px, 2.5vw, 38px);
+  gap: clamp(16px, 2.5vw, 35px);
 }
 
 .main-nav a {
+  position: relative;
+  padding: 8px 0;
   font-size: 10px;
-  letter-spacing: 2px;
+  letter-spacing: 1.7px;
   text-transform: uppercase;
   transition: color .25s ease;
 }
 
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width .25s ease;
+}
+
 .main-nav a:hover {
-  color: var(--gold);
+  color: #a48752;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
 }
 
 .header-cta {
-  padding: 16px 25px;
-  border: 1px solid var(--forest);
+  padding: 14px 23px;
+  border: 1px solid rgba(16, 37, 26, .6);
   font-size: 9px;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -119,7 +141,8 @@ a {
   border: 0;
   background: transparent;
   color: var(--forest);
-  font-size: 26px;
+  font-size: 25px;
+  cursor: pointer;
 }
 
 /* ACCUEIL */
@@ -133,7 +156,6 @@ a {
   justify-content: center;
   overflow: hidden;
   color: var(--white);
-
   background-color: var(--forest-dark);
   background-image: url("champ-de-chanvre.PNG");
   background-position: center 55%;
@@ -145,61 +167,62 @@ a {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(5, 17, 10, .72), rgba(5, 17, 10, .25)),
-    linear-gradient(0deg, rgba(5, 17, 10, .48), rgba(5, 17, 10, .08));
+    linear-gradient(90deg, rgba(5, 17, 10, .68), rgba(5, 17, 10, .20)),
+    linear-gradient(0deg, rgba(5, 17, 10, .45), rgba(5, 17, 10, .12));
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
-  width: min(900px, 88%);
+  width: min(850px, 88%);
   margin: auto;
   text-align: center;
 }
 
 .hero-eyebrow {
   display: inline-block;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
   color: var(--gold);
   font-size: 10px;
-  letter-spacing: 5px;
+  letter-spacing: 4px;
   text-transform: uppercase;
 }
 
 .hero h1 {
-  margin: 0 auto 30px;
+  margin: 0 auto 25px;
   font-family: var(--title);
-  font-size: clamp(65px, 8.5vw, 112px);
+  font-size: clamp(65px, 8.5vw, 108px);
   font-weight: 400;
   line-height: .92;
   letter-spacing: -2px;
 }
 
 .hero h1 em {
+  color: #d3b77f;
   font-weight: 400;
 }
 
 .hero-text {
-  max-width: 650px;
-  margin: 0 auto 35px;
-  color: rgba(255,255,255,.84);
+  max-width: 610px;
+  margin: 0 auto 30px;
+  color: rgba(255,255,255,.86);
   font-size: 14px;
-  line-height: 2;
+  line-height: 1.9;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 58px;
-  padding: 0 35px;
+  min-height: 55px;
+  padding: 0 32px;
   background: var(--gold);
   border: 1px solid var(--gold);
   color: var(--forest-dark);
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  transition: .3s ease;
+  transition: background .3s ease, color .3s ease;
 }
 
 .button:hover {
@@ -208,8 +231,8 @@ a {
 }
 
 .hero-footnote {
-  margin-top: 25px;
-  color: rgba(255,255,255,.65);
+  margin-top: 23px;
+  color: rgba(255,255,255,.68);
   font-size: 9px;
   letter-spacing: 3px;
 }
@@ -217,7 +240,7 @@ a {
 .hero-seal {
   position: absolute;
   right: 7%;
-  bottom: 55px;
+  bottom: 48px;
   z-index: 2;
   color: var(--gold);
   font-family: var(--title);
@@ -227,7 +250,7 @@ a {
 
 .scroll-cue {
   position: absolute;
-  bottom: 25px;
+  bottom: 23px;
   left: 50%;
   z-index: 2;
   color: rgba(255,255,255,.75);
@@ -239,66 +262,69 @@ a {
 /* INTRODUCTION */
 
 .intro {
-  padding: 125px 8%;
+  padding: 115px 8%;
   text-align: center;
 }
 
 .eyebrow,
 .section-eyebrow {
   display: block;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   color: #a48752;
   font-size: 10px;
-  letter-spacing: 4px;
+  letter-spacing: 3.5px;
   text-transform: uppercase;
 }
 
 .intro h2,
 .section-heading {
   max-width: 850px;
-  margin: 0 auto 25px;
+  margin: 0 auto 23px;
   font-family: var(--title);
-  font-size: clamp(42px, 5vw, 68px);
+  font-size: clamp(42px, 5vw, 66px);
   font-weight: 400;
   line-height: 1.05;
 }
 
 .intro p {
-  max-width: 650px;
+  max-width: 620px;
   margin: auto;
   color: #687269;
-  font-size: 14px;
+  font-size: 13px;
   line-height: 2;
 }
 
 /* COLLECTION */
 
 .collection {
-  padding: 110px 7%;
-  background: #e8e7dd;
+  padding: 100px 7%;
+  background: #eae8df;
 }
 
 .collection-header {
-  margin-bottom: 55px;
+  margin-bottom: 48px;
   text-align: center;
 }
 
 .collection-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-  max-width: 1250px;
+  gap: 23px;
+  max-width: 1200px;
   margin: auto;
 }
 
 .collection-card {
   min-width: 0;
+  overflow: hidden;
   background: var(--cream);
-  transition: transform .3s ease;
+  border: 1px solid rgba(16, 37, 26, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .collection-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(16, 37, 26, .09);
 }
 
 .collection-visual {
@@ -308,17 +334,27 @@ a {
   align-items: flex-end;
   padding: 22px;
   overflow: hidden;
-  background: var(--green);
+  background-color: var(--green);
+}
+
+.collection-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,.24), transparent 60%);
+  pointer-events: none;
 }
 
 .collection-visual span {
-  color: rgba(255,255,255,.8);
+  position: relative;
+  z-index: 1;
+  color: rgba(255,255,255,.85);
   font-family: var(--title);
   font-size: 30px;
 }
 
 .visual-flower {
-  background: linear-gradient(145deg, #66734d, #1b3021);
+  background: linear-gradient(145deg, #74805d, #1b3021);
 }
 
 .visual-resin {
@@ -330,20 +366,20 @@ a {
 }
 
 .collection-card-content {
-  padding: 27px;
+  padding: 25px 26px 28px;
 }
 
 .collection-card h3 {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   font-family: var(--title);
-  font-size: 32px;
+  font-size: 31px;
   font-weight: 500;
 }
 
 .collection-card p {
   color: #687269;
   font-size: 12px;
-  line-height: 1.9;
+  line-height: 1.85;
 }
 
 /* MANIFESTE */
@@ -351,13 +387,13 @@ a {
 .manifesto {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 580px;
+  min-height: 550px;
   background: var(--forest);
   color: var(--cream);
 }
 
 .manifesto-image {
-  min-height: 500px;
+  min-height: 480px;
   background-image: url("champ-de-chanvre.PNG");
   background-position: center;
   background-size: cover;
@@ -367,15 +403,15 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 85px 12%;
+  padding: 75px 11%;
 }
 
 .manifesto-content h2 {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   font-family: var(--title);
-  font-size: clamp(42px, 5vw, 68px);
+  font-size: clamp(42px, 5vw, 65px);
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.04;
 }
 
 .manifesto-content p {
@@ -387,30 +423,30 @@ a {
 /* ENGAGEMENTS */
 
 .commitments {
-  padding: 115px 7%;
+  padding: 105px 7%;
   text-align: center;
 }
 
 .commitments-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 35px;
-  max-width: 1100px;
-  margin: 60px auto 0;
+  gap: 30px;
+  max-width: 1080px;
+  margin: 50px auto 0;
 }
 
 .commitment-item {
-  padding: 25px;
+  padding: 24px;
 }
 
 .commitment-item .icon {
-  margin-bottom: 20px;
+  margin-bottom: 17px;
   color: var(--gold);
-  font-size: 32px;
+  font-size: 30px;
 }
 
 .commitment-item h3 {
-  margin-bottom: 15px;
+  margin-bottom: 13px;
   font-family: var(--title);
   font-size: 29px;
   font-weight: 500;
@@ -425,20 +461,20 @@ a {
 /* CONTACT */
 
 .contact {
-  padding: 110px 7%;
-  background: #e8e7dd;
+  padding: 100px 7%;
+  background: #eae8df;
   text-align: center;
 }
 
 .contact h2 {
-  margin-bottom: 20px;
+  margin-bottom: 17px;
   font-family: var(--title);
-  font-size: clamp(42px, 6vw, 72px);
+  font-size: clamp(42px, 6vw, 68px);
   font-weight: 400;
 }
 
 .contact p {
-  margin-bottom: 30px;
+  margin-bottom: 28px;
   color: #687269;
   font-size: 13px;
 }
@@ -446,7 +482,7 @@ a {
 /* PIED DE PAGE */
 
 footer {
-  padding: 45px 7%;
+  padding: 42px 7%;
   background: var(--forest-dark);
   color: var(--cream);
 }
@@ -477,6 +513,10 @@ footer a {
   gap: 22px;
 }
 
+.footer-links a:hover {
+  color: var(--gold);
+}
+
 /* TABLETTE */
 
 @media (max-width: 950px) {
@@ -490,7 +530,7 @@ footer a {
   }
 
   .main-nav {
-    gap: 15px;
+    gap: 13px;
   }
 
   .main-nav a {
@@ -499,11 +539,11 @@ footer a {
   }
 
   .header-cta {
-    padding: 13px 15px;
+    padding: 12px 14px;
   }
 
   .hero {
-    min-height: 650px;
+    min-height: 630px;
   }
 
   .collection {
@@ -514,8 +554,12 @@ footer a {
     gap: 16px;
   }
 
+  .collection-visual {
+    min-height: 240px;
+  }
+
   .manifesto-content {
-    padding: 60px 9%;
+    padding: 55px 9%;
   }
 }
 
@@ -533,7 +577,6 @@ footer a {
 
   .menu-toggle {
     display: block;
-    cursor: pointer;
   }
 
   .main-nav {
@@ -555,9 +598,13 @@ footer a {
   }
 
   .main-nav a {
-    padding: 16px 0;
+    padding: 15px 0;
     border-bottom: 1px solid rgba(16,37,26,.1);
     font-size: 11px;
+  }
+
+  .main-nav a::after {
+    display: none;
   }
 
   .header-cta {
@@ -565,13 +612,18 @@ footer a {
   }
 
   .hero {
-    min-height: 650px;
-    height: 82vh;
+    min-height: 620px;
+    height: 80vh;
     background-position: center;
   }
 
   .hero-inner {
     width: 90%;
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
   }
 
   .hero h1 {
@@ -580,26 +632,26 @@ footer a {
   }
 
   .hero-text {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .hero-seal {
-    right: 22px;
-    bottom: 45px;
+    right: 20px;
+    bottom: 43px;
     font-size: 15px;
   }
 
   .intro {
-    padding: 85px 8%;
+    padding: 80px 8%;
   }
 
   .collection {
-    padding: 80px 22px;
+    padding: 75px 22px;
   }
 
   .collection-grid {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 22px;
     max-width: 450px;
   }
 
@@ -612,25 +664,25 @@ footer a {
   }
 
   .manifesto-image {
-    min-height: 300px;
+    min-height: 290px;
   }
 
   .manifesto-content {
-    padding: 65px 9%;
+    padding: 60px 9%;
   }
 
   .commitments {
-    padding: 85px 7%;
+    padding: 80px 7%;
   }
 
   .commitments-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 35px;
+    gap: 10px;
+    margin-top: 30px;
   }
 
   .contact {
-    padding: 80px 8%;
+    padding: 75px 8%;
   }
 
   .footer-inner {
@@ -659,8 +711,27 @@ footer a {
   }
 
   .button {
-    padding: 0 22px;
+    padding: 0 20px;
     font-size: 9px;
   }
 }
 
+/* ACCESSIBILITÉ */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
