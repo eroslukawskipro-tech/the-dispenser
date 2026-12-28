@@ -1,14 +1,16 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
 :root {
   --forest: #10251a;
-  --green: #1d3828;
+  --forest-dark: #09170f;
+  --green: #203b29;
   --gold: #c4a36a;
   --cream: #f3f0e8;
-  --white: #ffffff;
+  --white: #fff;
   --muted: #a9b0a7;
-  --dark: #0b1710;
-  --font-title: "Cormorant Garamond", serif;
-  --font-body: "DM Sans", sans-serif;
+  --title: 'Cormorant Garamond', serif;
+  --body: 'DM Sans', sans-serif;
 }
 
 * {
@@ -25,7 +27,7 @@ html {
 body {
   background: var(--cream);
   color: var(--forest);
-  font-family: var(--font-body);
+  font-family: var(--body);
   overflow-x: hidden;
 }
 
@@ -34,36 +36,33 @@ a {
   text-decoration: none;
 }
 
-button {
-  font: inherit;
-}
-
-/* ANNOUNCEMENT */
+/* BANDEAU */
 
 .announcement {
-  min-height: 30px;
-  padding: 8px 15px;
-  background: var(--dark);
+  min-height: 34px;
+  padding: 10px 15px;
+  background: var(--forest-dark);
   color: var(--gold);
   text-align: center;
   font-size: 9px;
-  letter-spacing: 2.5px;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
-/* HEADER */
+/* NAVIGATION */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  min-height: 82px;
+  min-height: 88px;
   padding: 0 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(243, 240, 232, 0.96);
-  border-bottom: 1px solid rgba(16, 37, 26, 0.1);
+  gap: 25px;
+  background: rgba(243, 240, 232, .97);
+  border-bottom: 1px solid rgba(16, 37, 26, .12);
   backdrop-filter: blur(12px);
 }
 
@@ -71,29 +70,30 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-title);
-  font-size: 25px;
+  white-space: nowrap;
+  font-family: var(--title);
+  font-size: 27px;
   font-weight: 600;
   letter-spacing: 2px;
-  white-space: nowrap;
 }
 
 .brand-mark {
   color: var(--gold);
-  font-size: 27px;
+  font-size: 28px;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 35px;
+  justify-content: center;
+  gap: clamp(16px, 2.5vw, 38px);
 }
 
 .main-nav a {
   font-size: 10px;
-  letter-spacing: 1.8px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  transition: color 0.25s ease;
+  transition: color .25s ease;
 }
 
 .main-nav a:hover {
@@ -101,12 +101,12 @@ button {
 }
 
 .header-cta {
-  padding: 13px 20px;
+  padding: 16px 25px;
   border: 1px solid var(--forest);
   font-size: 9px;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  transition: 0.3s ease;
+  transition: .3s ease;
 }
 
 .header-cta:hover {
@@ -119,89 +119,89 @@ button {
   border: 0;
   background: transparent;
   color: var(--forest);
-  font-size: 25px;
-  cursor: pointer;
+  font-size: 26px;
 }
 
-/* HERO */
+/* ACCUEIL */
 
 .hero {
   position: relative;
   min-height: 690px;
-  height: min(82vh, 850px);
+  height: min(83vh, 900px);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   color: var(--white);
-  background-image: url("champ-de-chanvre.png");
-  background-position: center;
+
+  background-color: var(--forest-dark);
+  background-image: url("champ-de-chanvre.PNG");
+  background-position: center 55%;
   background-size: cover;
   background-repeat: no-repeat;
-  background-color: var(--forest);
 }
 
 .hero-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(5, 19, 11, 0.72), rgba(5, 19, 11, 0.25)),
-    linear-gradient(0deg, rgba(5, 19, 11, 0.45), transparent 60%);
+    linear-gradient(90deg, rgba(5, 17, 10, .72), rgba(5, 17, 10, .25)),
+    linear-gradient(0deg, rgba(5, 17, 10, .48), rgba(5, 17, 10, .08));
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
-  width: min(850px, 88%);
+  width: min(900px, 88%);
   margin: auto;
   text-align: center;
 }
 
-.hero-eyebrow,
-.hero-inner .eyebrow {
+.hero-eyebrow {
   display: inline-block;
-  margin-bottom: 25px;
+  margin-bottom: 35px;
   color: var(--gold);
   font-size: 10px;
-  letter-spacing: 4px;
+  letter-spacing: 5px;
   text-transform: uppercase;
 }
 
 .hero h1 {
-  max-width: 850px;
-  margin: 0 auto 25px;
-  font-family: var(--font-title);
-  font-size: clamp(52px, 8vw, 105px);
+  margin: 0 auto 30px;
+  font-family: var(--title);
+  font-size: clamp(65px, 8.5vw, 112px);
   font-weight: 400;
-  line-height: 0.98;
+  line-height: .92;
   letter-spacing: -2px;
 }
 
-.hero-text {
-  max-width: 520px;
-  margin: 0 auto 35px;
-  color: rgba(255,255,255,0.82);
-  font-size: 14px;
-  line-height: 1.9;
+.hero h1 em {
+  font-weight: 400;
 }
 
-.hero .button,
+.hero-text {
+  max-width: 650px;
+  margin: 0 auto 35px;
+  color: rgba(255,255,255,.84);
+  font-size: 14px;
+  line-height: 2;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 0 29px;
+  min-height: 58px;
+  padding: 0 35px;
   background: var(--gold);
-  color: var(--dark);
   border: 1px solid var(--gold);
+  color: var(--forest-dark);
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
-  transition: 0.3s ease;
+  transition: .3s ease;
 }
 
-.hero .button:hover,
 .button:hover {
   background: transparent;
   color: var(--white);
@@ -209,56 +209,58 @@ button {
 
 .hero-footnote {
   margin-top: 25px;
-  color: rgba(255,255,255,0.65);
+  color: rgba(255,255,255,.65);
   font-size: 9px;
-  letter-spacing: 1px;
+  letter-spacing: 3px;
 }
 
 .hero-seal {
   position: absolute;
   right: 7%;
   bottom: 55px;
+  z-index: 2;
   color: var(--gold);
-  font-family: var(--font-title);
-  font-size: 18px;
+  font-family: var(--title);
+  font-size: 20px;
   font-style: italic;
 }
 
 .scroll-cue {
   position: absolute;
-  bottom: 30px;
+  bottom: 25px;
   left: 50%;
-  color: rgba(255,255,255,0.7);
+  z-index: 2;
+  color: rgba(255,255,255,.75);
   font-size: 9px;
   letter-spacing: 3px;
   transform: translateX(-50%);
 }
 
-/* INTRO */
+/* INTRODUCTION */
 
 .intro {
   padding: 125px 8%;
   text-align: center;
 }
 
-.intro .eyebrow,
+.eyebrow,
 .section-eyebrow {
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   color: #a48752;
   font-size: 10px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
   text-transform: uppercase;
 }
 
 .intro h2,
 .section-heading {
-  max-width: 760px;
+  max-width: 850px;
   margin: 0 auto 25px;
-  font-family: var(--font-title);
-  font-size: clamp(38px, 5vw, 64px);
+  font-family: var(--title);
+  font-size: clamp(42px, 5vw, 68px);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .intro p {
@@ -272,7 +274,7 @@ button {
 /* COLLECTION */
 
 .collection {
-  padding: 100px 7%;
+  padding: 110px 7%;
   background: #e8e7dd;
 }
 
@@ -292,50 +294,71 @@ button {
 .collection-card {
   min-width: 0;
   background: var(--cream);
-  transition: transform 0.3s ease;
+  transition: transform .3s ease;
 }
 
 .collection-card:hover {
-  transform: translateY(-7px);
+  transform: translateY(-6px);
 }
 
-.collection-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 4.5;
-  object-fit: cover;
+.collection-visual {
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  overflow: hidden;
+  background: var(--green);
+}
+
+.collection-visual span {
+  color: rgba(255,255,255,.8);
+  font-family: var(--title);
+  font-size: 30px;
+}
+
+.visual-flower {
+  background: linear-gradient(145deg, #66734d, #1b3021);
+}
+
+.visual-resin {
+  background: linear-gradient(145deg, #89704a, #302719);
+}
+
+.visual-oil {
+  background: linear-gradient(145deg, #9b9665, #34432c);
 }
 
 .collection-card-content {
-  padding: 25px;
+  padding: 27px;
 }
 
 .collection-card h3 {
-  margin-bottom: 10px;
-  font-family: var(--font-title);
-  font-size: 30px;
+  margin-bottom: 12px;
+  font-family: var(--title);
+  font-size: 32px;
   font-weight: 500;
 }
 
 .collection-card p {
   color: #687269;
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-/* MANIFESTO */
+/* MANIFESTE */
 
 .manifesto {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 560px;
+  min-height: 580px;
   background: var(--forest);
   color: var(--cream);
 }
 
 .manifesto-image {
   min-height: 500px;
-  background-image: url("champ-de-chanvre.png");
+  background-image: url("champ-de-chanvre.PNG");
   background-position: center;
   background-size: cover;
 }
@@ -348,11 +371,11 @@ button {
 }
 
 .manifesto-content h2 {
-  margin-bottom: 25px;
-  font-family: var(--font-title);
-  font-size: clamp(40px, 5vw, 65px);
+  margin-bottom: 28px;
+  font-family: var(--title);
+  font-size: clamp(42px, 5vw, 68px);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.02;
 }
 
 .manifesto-content p {
@@ -364,32 +387,32 @@ button {
 /* ENGAGEMENTS */
 
 .commitments {
-  padding: 110px 7%;
+  padding: 115px 7%;
   text-align: center;
 }
 
 .commitments-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 45px;
+  gap: 35px;
   max-width: 1100px;
   margin: 60px auto 0;
 }
 
 .commitment-item {
-  padding: 20px;
+  padding: 25px;
 }
 
 .commitment-item .icon {
   margin-bottom: 20px;
   color: var(--gold);
-  font-size: 30px;
+  font-size: 32px;
 }
 
 .commitment-item h3 {
   margin-bottom: 15px;
-  font-family: var(--font-title);
-  font-size: 26px;
+  font-family: var(--title);
+  font-size: 29px;
   font-weight: 500;
 }
 
@@ -402,15 +425,15 @@ button {
 /* CONTACT */
 
 .contact {
-  padding: 100px 7%;
+  padding: 110px 7%;
   background: #e8e7dd;
   text-align: center;
 }
 
 .contact h2 {
   margin-bottom: 20px;
-  font-family: var(--font-title);
-  font-size: clamp(42px, 6vw, 68px);
+  font-family: var(--title);
+  font-size: clamp(42px, 6vw, 72px);
   font-weight: 400;
 }
 
@@ -420,11 +443,11 @@ button {
   font-size: 13px;
 }
 
-/* FOOTER */
+/* PIED DE PAGE */
 
 footer {
   padding: 45px 7%;
-  background: var(--dark);
+  background: var(--forest-dark);
   color: var(--cream);
 }
 
@@ -436,8 +459,8 @@ footer {
 }
 
 .footer-brand {
-  font-family: var(--font-title);
-  font-size: 24px;
+  font-family: var(--title);
+  font-size: 25px;
   letter-spacing: 2px;
 }
 
@@ -456,14 +479,18 @@ footer a {
 
 /* TABLETTE */
 
-@media (max-width: 900px) {
+@media (max-width: 950px) {
   .site-header {
-    min-height: 72px;
-    padding: 0 5%;
+    padding: 0 4%;
+    gap: 15px;
+  }
+
+  .brand {
+    font-size: 22px;
   }
 
   .main-nav {
-    gap: 18px;
+    gap: 15px;
   }
 
   .main-nav a {
@@ -472,12 +499,11 @@ footer a {
   }
 
   .header-cta {
-    padding: 11px 13px;
+    padding: 13px 15px;
   }
 
   .hero {
-    min-height: 620px;
-    height: 75vh;
+    min-height: 650px;
   }
 
   .collection {
@@ -488,25 +514,16 @@ footer a {
     gap: 16px;
   }
 
-  .collection-card-content {
-    padding: 18px;
-  }
-
   .manifesto-content {
-    padding: 65px 9%;
+    padding: 60px 9%;
   }
 }
 
-/* MOBILE */
+/* IPAD ET MOBILE */
 
-@media (max-width: 650px) {
-  .announcement {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-  }
-
+@media (max-width: 700px) {
   .site-header {
-    min-height: 68px;
+    min-height: 72px;
     padding: 0 22px;
   }
 
@@ -516,11 +533,12 @@ footer a {
 
   .menu-toggle {
     display: block;
+    cursor: pointer;
   }
 
   .main-nav {
     position: absolute;
-    top: 68px;
+    top: 72px;
     left: 0;
     right: 0;
     display: none;
@@ -529,7 +547,7 @@ footer a {
     gap: 0;
     padding: 12px 25px 22px;
     background: var(--cream);
-    border-bottom: 1px solid rgba(16,37,26,0.12);
+    border-bottom: 1px solid rgba(16,37,26,.12);
   }
 
   .main-nav.active {
@@ -538,7 +556,7 @@ footer a {
 
   .main-nav a {
     padding: 16px 0;
-    border-bottom: 1px solid rgba(16,37,26,0.1);
+    border-bottom: 1px solid rgba(16,37,26,.1);
     font-size: 11px;
   }
 
@@ -549,15 +567,15 @@ footer a {
   .hero {
     min-height: 650px;
     height: 82vh;
-    background-position: 55% center;
+    background-position: center;
   }
 
   .hero-inner {
-    width: 88%;
+    width: 90%;
   }
 
   .hero h1 {
-    font-size: clamp(48px, 13vw, 68px);
+    font-size: clamp(48px, 12vw, 75px);
     letter-spacing: -1px;
   }
 
@@ -567,17 +585,12 @@ footer a {
 
   .hero-seal {
     right: 22px;
-    bottom: 48px;
+    bottom: 45px;
     font-size: 15px;
   }
 
   .intro {
     padding: 85px 8%;
-  }
-
-  .intro h2,
-  .section-heading {
-    font-size: 43px;
   }
 
   .collection {
@@ -587,15 +600,11 @@ footer a {
   .collection-grid {
     grid-template-columns: 1fr;
     gap: 25px;
-    max-width: 430px;
+    max-width: 450px;
   }
 
-  .collection-card img {
-    aspect-ratio: 5 / 4;
-  }
-
-  .collection-card-content {
-    padding: 22px;
+  .collection-visual {
+    min-height: 230px;
   }
 
   .manifesto {
@@ -618,10 +627,6 @@ footer a {
     grid-template-columns: 1fr;
     gap: 12px;
     margin-top: 35px;
-  }
-
-  .commitment-item {
-    padding: 22px 10px;
   }
 
   .contact {
@@ -650,39 +655,12 @@ footer a {
   }
 
   .hero-inner {
-    width: 92%;
+    width: 93%;
+  }
+
+  .button {
+    padding: 0 22px;
+    font-size: 9px;
   }
 }
-.collection-visual {
-  position: relative;
-  min-height: 260px;
-  overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  padding: 22px;
-  background-color: #203b29;
-}
 
-.collection-visual span {
-  color: rgba(255,255,255,.75);
-  font-family: var(--font-title);
-  font-size: 30px;
-}
-
-.visual-flower {
-  background: linear-gradient(145deg, #63714b, #1b3021 70%);
-}
-
-.visual-resin {
-  background: linear-gradient(145deg, #89704a, #302719 75%);
-}
-
-.visual-oil {
-  background: linear-gradient(145deg, #9b9665, #34432c 75%);
-}
-
-@media (max-width: 650px) {
-  .collection-visual {
-    min-height: 220px;
-  }
-}
