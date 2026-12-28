@@ -12,7 +12,53 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <style>
+    .cart-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 15px;
+      border: 1px solid rgba(16,37,26,.45);
+      background: transparent;
+      color: var(--forest);
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .cart-button:hover {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    .cart-icon {
+      width: 21px;
+      height: 21px;
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    @media(max-width:700px) {
+      .cart-button {
+        margin-left: auto;
+        padding: 9px 11px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -34,10 +80,24 @@
       <a href="index.html#contact">Contact</a>
     </nav>
 
-    <a href="catalogue.html" class="header-cta">Découvrir</a>
+    <button class="cart-button" type="button"
+      aria-label="Panier, 0 article"
+      title="Panier (bientôt disponible)">
+      <svg class="cart-icon" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"/>
+        <circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="cart-count">0</span>
+    </button>
 
     <button class="menu-toggle" id="menu-toggle"
-      aria-label="Ouvrir le menu" aria-expanded="false" type="button">
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      type="button">
       ☰
     </button>
   </header>
@@ -47,7 +107,9 @@
       <div class="hero-shade"></div>
 
       <div class="hero-inner">
-        <span class="hero-eyebrow">CULTURE DU CHANVRE · SÉLECTION CBD</span>
+        <span class="hero-eyebrow">
+          CULTURE DU CHANVRE · SÉLECTION CBD
+        </span>
 
         <h1>UNE AUTRE<br>VISION DU<br><em>VERT.</em></h1>
 
