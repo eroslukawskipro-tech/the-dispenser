@@ -5,11 +5,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10251a">
-  <meta name="description" content="Catalogue THE DISPENSER — Fleurs CBD et résines CBD.">
+  <meta name="description" content="Catalogue THE DISPENSER — Fleurs CBD, résines CBD et accessoires.">
   <title>Catalogue — THE DISPENSER</title>
-  <link rel="stylesheet" href="style.css?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=4">
 
   <style>
+    .cart-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 15px;
+      border: 1px solid rgba(16,37,26,.35);
+      background: transparent;
+      color: var(--forest);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .cart-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
     .catalogue-hero {
       padding: 105px 7% 85px;
       text-align: center;
@@ -40,7 +75,7 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 0 auto 38px;
+      margin: 0 auto 45px;
     }
 
     .category-button {
@@ -60,6 +95,86 @@
       background: var(--forest);
       color: var(--cream);
       border-color: var(--forest);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .product-card {
+      background: #f8f6ef;
+      border: 1px solid rgba(16,37,26,.12);
+      overflow: hidden;
+    }
+
+    .product-visual {
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: #e9e7dc;
+    }
+
+    .product-pack {
+      width: 190px;
+      min-height: 155px;
+      padding: 25px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #eee9dc;
+      border: 1px solid #c9c0ad;
+      box-shadow: 0 12px 25px rgba(0,0,0,.12);
+      transform: rotate(-3deg);
+    }
+
+    .product-pack strong {
+      font: 600 30px var(--title);
+      color: #704b35;
+      letter-spacing: 2px;
+    }
+
+    .product-pack span {
+      margin-top: 8px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #62594c;
+    }
+
+    .product-info {
+      padding: 23px;
+    }
+
+    .product-category {
+      color: #8a7958;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .product-info h2 {
+      margin: 9px 0;
+      color: var(--forest);
+      font: 500 27px var(--title);
+    }
+
+    .product-description {
+      color: #687269;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .product-price {
+      margin-top: 20px;
+      color: var(--forest);
+      font-size: 20px;
+      font-weight: 600;
     }
 
     .catalogue-empty {
@@ -100,6 +215,10 @@
       .category-button {
         flex: 1 1 145px;
       }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -125,9 +244,19 @@
       <a href="index.html#contact">Contact</a>
     </nav>
 
-    <a href="index.html#contact" class="header-cta">
-      Contact
-    </a>
+    <button class="cart-button" type="button"
+      aria-label="Panier, 0 article"
+      title="Panier bientôt disponible">
+      <svg class="cart-icon" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"/>
+        <circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="cart-count">0</span>
+    </button>
 
     <button class="menu-toggle" id="menu-toggle"
       aria-label="Ouvrir le menu"
@@ -142,8 +271,8 @@
       <span class="section-eyebrow">L'UNIVERS THE DISPENSER</span>
       <h1>Le catalogue</h1>
       <p>
-        Retrouvez nos deux univers : fleurs CBD et résines CBD.
-        Les références seront présentées ici avec leurs informations détaillées.
+        Découvrez notre sélection et explorez les différents univers
+        de THE DISPENSER.
       </p>
     </section>
 
@@ -170,11 +299,48 @@
           aria-pressed="false">
           Résines CBD
         </button>
+
+        <button class="category-button"
+          type="button"
+          data-category="divers"
+          aria-pressed="false">
+          Produits divers
+        </button>
       </div>
 
-      <div class="catalogue-empty" aria-live="polite">
+      <div class="products-grid">
+
+        <article class="product-card" data-product-category="divers">
+
+          <div class="product-visual">
+            <div class="product-pack">
+              <strong>OCB</strong>
+              <span>SLIM · BROWN</span>
+              <span>THE DISPENSER</span>
+            </div>
+          </div>
+
+          <div class="product-info">
+            <span class="product-category">Produits divers</span>
+
+            <h2>Coffret OCB Marron</h2>
+
+            <p class="product-description">
+              Coffret comprenant :
+              <br>• 10 paquets de feuilles slim OCB marron
+              <br>• 10 carnets de filtres carton
+            </p>
+
+            <div class="product-price">8,50 €</div>
+          </div>
+
+        </article>
+
+      </div>
+
+      <div class="catalogue-empty" id="catalogue-empty" hidden>
         <div class="symbol">✳</div>
-        <h2>Le catalogue se prépare</h2>
+        <h2 id="empty-title">Le catalogue se prépare</h2>
         <p id="catalogue-message">
           Les premières références seront bientôt présentées ici.
         </p>
@@ -207,17 +373,32 @@
     const categoryButtons =
       document.querySelectorAll("[data-category]");
 
+    const productCards =
+      document.querySelectorAll("[data-product-category]");
+
+    const emptyBox =
+      document.getElementById("catalogue-empty");
+
+    const emptyTitle =
+      document.getElementById("empty-title");
+
     const message =
       document.getElementById("catalogue-message");
 
-    const messages = {
-      all: "Les premières références seront bientôt présentées ici.",
-      fleurs: "La sélection de fleurs CBD sera présentée ici prochainement.",
-      resines: "La sélection de résines CBD sera présentée ici prochainement."
+    const emptyMessages = {
+      fleurs: {
+        title: "Les fleurs CBD arrivent",
+        text: "Notre sélection de fleurs CBD sera présentée ici prochainement."
+      },
+      resines: {
+        title: "Les résines CBD arrivent",
+        text: "Notre sélection de résines CBD sera présentée ici prochainement."
+      }
     };
 
     categoryButtons.forEach(button => {
       button.addEventListener("click", () => {
+        const selected = button.dataset.category;
 
         categoryButtons.forEach(item => {
           item.setAttribute("aria-pressed", "false");
@@ -225,9 +406,25 @@
 
         button.setAttribute("aria-pressed", "true");
 
-        message.textContent =
-          messages[button.dataset.category];
+        let visibleCount = 0;
 
+        productCards.forEach(card => {
+          const show =
+            selected === "all" ||
+            card.dataset.productCategory === selected;
+
+          card.hidden = !show;
+
+          if (show) visibleCount++;
+        });
+
+        if (visibleCount === 0 && selected !== "all") {
+          emptyTitle.textContent = emptyMessages[selected].title;
+          message.textContent = emptyMessages[selected].text;
+          emptyBox.hidden = false;
+        } else {
+          emptyBox.hidden = true;
+        }
       });
     });
   </script>
