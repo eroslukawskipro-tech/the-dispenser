@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251a">
+  <meta name="description" content="Découvrez les produits THE DISPENSER.">
+  <title>Produit — THE DISPENSER</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=7">
+
+  <style>
+    .product-page {
+      padding: 65px 7% 100px;
+      background: #f8f6ef;
+      min-height: 65vh;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 35px;
+      color: var(--forest);
+      font-size: 11px;
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .product-layout {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: start;
+    }
+
+    .product-gallery {
+      min-height: 460px;
+      background: #e9e7dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 35px;
+    }
+
+    .product-art {
+      width: 75%;
+      max-width: 330px;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #263e2d;
+      border: 1px solid #536b51;
+      box-shadow: 0 20px 40px rgba(0,0,0,.15);
+      transform: rotate(-2deg);
+    }
+
+    .product-art.ocb {
+      background: #eee9dc;
+      border-color: #c9c0ad;
+    }
+
+    .product-art strong {
+      color: #e9e4d3;
+      font: 600 48px var(--title);
+      letter-spacing: 3px;
+    }
+
+    .product-art span {
+      margin-top: 12px;
+      color: #e9e4d3;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
+
+    .product-art.ocb strong { color: #704b35; }
+    .product-art.ocb span { color: #62594c; }
+
+    .product-details {
+      padding-top: 12px;
+    }
+
+    .product-category {
+      color: #8a7958;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .product-details h1 {
+      margin: 15px 0;
+      color: var(--forest);
+      font: 500 clamp(40px, 5vw, 58px)/1.05 var(--title);
+    }
+
+    .product-description {
+      color: #687269;
+      font-size: 13px;
+      line-height: 2;
+      margin: 20px 0;
+    }
+
+    .product-price {
+      color: var(--forest);
+      font-size: 25px;
+      font-weight: 600;
+      margin: 25px 0;
+    }
+
+    .product-specifications {
+      border-top: 1px solid rgba(16,37,26,.15);
+      border-bottom: 1px solid rgba(16,37,26,.15);
+      padding: 20px 0;
+      margin: 25px 0;
+    }
+
+    .product-specifications h2 {
+      font: 500 23px var(--title);
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+
+    .product-specifications p {
+      font-size: 12px;
+      color: #687269;
+      line-height: 1.9;
+    }
+
+    .add-cart {
+      display: inline-block;
+      width: 100%;
+      padding: 16px;
+      background: var(--forest);
+      border: 1px solid var(--forest);
+      color: var(--cream);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .add-cart:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .product-notice {
+      margin-top: 15px;
+      color: #687269;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .cart-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 15px;
+      border: 1px solid rgba(16,37,26,.35);
+      background: transparent;
+      color: var(--forest);
+      font-size: 11px;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .cart-panel {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      right: 0;
+      width: min(420px, 100%);
+      height: 100%;
+      padding: 28px;
+      background: #f8f6ef;
+      box-shadow: -10px 0 40px rgba(0,0,0,.18);
+      transform: translateX(110%);
+      transition: transform .25s ease;
+      overflow-y: auto;
+    }
+
+    .cart-panel.open { transform: translateX(0); }
+
+    .cart-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 999;
+    }
+
+    .cart-overlay.open { display: block; }
+
+    .cart-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-heading h2 {
+      font: 500 32px var(--title);
+      color: var(--forest);
+    }
+
+    .cart-close {
+      border: 0;
+      background: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: var(--forest);
+    }
+
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 17px 0;
+      border-bottom: 1px solid #ddd8ca;
+      font-size: 13px;
+    }
+
+    .cart-line small {
+      display: block;
+      color: #687269;
+      margin-top: 5px;
+    }
+
+    .cart-line button {
+      border: 0;
+      background: none;
+      text-decoration: underline;
+      cursor: pointer;
+      color: #765c45;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin: 25px 0;
+      font-weight: 700;
+    }
+
+    .cart-note {
+      font-size: 11px;
+      line-height: 1.7;
+      color: #687269;
+    }
+
+    .cart-empty {
+      padding: 35px 0;
+      color: #687269;
+      font-size: 13px;
+    }
+
+    @media(max-width: 750px) {
+      .product-page { padding: 45px 22px 75px; }
+      .product-layout { grid-template-columns: 1fr; gap: 35px; }
+      .product-gallery { min-height: 320px; }
+      .product-art { min-height: 230px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    THE DISPENSER — CBD CULTURE &amp; SÉLECTION
+  </div>
+
+  <header class="site-header">
+    <a href="index.html#accueil" class="brand">
+      <span class="brand-mark">✳</span>
+      THE DISPENSER
+    </a>
+
+    <nav class="main-nav" id="main-nav">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="index.html#univers">Notre univers</a>
+      <a href="index.html#engagements">Engagements</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <button class="cart-button" id="cart-open" type="button">
+      MON PANIER
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+
+    <button class="menu-toggle" id="menu-toggle"
+      aria-label="Ouvrir le menu"
+      aria-expanded="false"
+      type="button">☰</button>
+  </header>
+
+  <main>
+    <section class="product-page">
+
+      <a href="catalogue.html" class="back-link">
+        ← RETOUR AU CATALOGUE
+      </a>
+
+      <div class="product-layout">
+
+        <div class="product-gallery">
+          <div class="product-art" id="product-art">
+            <strong id="art-title">CBD</strong>
+            <span id="art-subtitle">THE DISPENSER</span>
+            <span>SÉLECTION</span>
+          </div>
+        </div>
+
+        <div class="product-details">
+
+          <span class="product-category" id="product-category">
+            THE DISPENSER
+          </span>
+
+          <h1 id="product-name">Produit</h1>
+
+          <p class="product-description" id="product-description"></p>
+
+          <div class="product-price" id="product-price"></div>
+
+          <div class="product-specifications">
+            <h2>Informations produit</h2>
+            <p id="product-specifications"></p>
+          </div>
+
+          <button class="add-cart" id="product-add" type="button">
+            Ajouter au panier
+          </button>
+
+          <p class="product-notice" id="product-notice">
+            Le paiement en ligne sera intégré à la dernière étape.
+          </p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <aside class="cart-panel" id="cart-panel" aria-label="Panier">
+    <div class="cart-heading">
+      <h2>Mon panier</h2>
+      <button class="cart-close" id="cart-close" aria-label="Fermer">×</button>
+    </div>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total">0,00 €</span>
+    </div>
+
+    <p class="cart-note">
+      Le paiement en ligne sera ajouté à la dernière étape du développement.
+    </p>
+  </aside>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">THE DISPENSER ✳</div>
+      <p>© <span data-year></span> THE DISPENSER — Tous droits réservés.</p>
+      <div class="footer-links">
+        <a href="index.html#univers">Notre univers</a>
+        <a href="index.html#accueil">Accueil</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    const productData = {
+      fleur: {
+        category: "Fleurs CBD",
+        name: "Fleur CBD",
+        art: "CBD",
+        subtitle: "FLOWERS",
+        description:
+          "Découvrez notre univers de fleurs CBD. Cette fiche sera enrichie avec les informations précises de la référence sélectionnée.",
+        price: null,
+        specifications:
+          "Les caractéristiques détaillées de cette référence seront ajoutées après validation des informations produit."
+      },
+
+      resine: {
+        category: "Résines CBD",
+        name: "Résine CBD",
+        art: "CBD",
+        subtitle: "RESIN",
+        description:
+          "Explorez notre univers de résines CBD. Cette fiche sera enrichie avec les informations précises de la référence sélectionnée.",
+        price: null,
+        specifications:
+          "Les caractéristiques détaillées de cette référence seront ajoutées après validation des informations produit."
+      },
+
+      ocb: {
+        category: "Produits divers",
+        name: "Coffret OCB Marron",
+        art: "OCB",
+        subtitle: "SLIM · BROWN",
+        description:
+          "Un coffret comprenant 10 paquets de feuilles slim OCB marron et 10 carnets de filtres carton.",
+        price: 10,
+        specifications:
+          "Contenu du coffret : 10 paquets de feuilles slim OCB marron et 10 carnets de filtres carton."
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const product = productData[id];
+
+    if (product) {
+      document.title = product.name + " — THE DISPENSER";
+
+      document.getElementById("product-category").textContent = product.category;
+      document.getElementById("product-name").textContent = product.name;
+      document.getElementById("product-description").textContent = product.description;
+      document.getElementById("product-specifications").textContent = product.specifications;
+      document.getElementById("art-title").textContent = product.art;
+      document.getElementById("art-subtitle").textContent = product.subtitle;
+
+      if (id === "ocb") {
+        document.getElementById("product-art").classList.add("ocb");
+      }
+
+      const priceElement = document.getElementById("product-price");
+      const addButton = document.getElementById("product-add");
+
+      if (product.price !== null) {
+        priceElement.textContent =
+          product.price.toFixed(2).replace(".", ",") + " €";
+        addButton.disabled = false;
+        addButton.dataset.add = id;
+      } else {
+        priceElement.textContent = "Prix à définir";
+        addButton.disabled = true;
+        addButton.textContent = "Bientôt disponible";
+      }
+
+    } else {
+      document.getElementById("product-name").textContent = "Produit introuvable";
+      document.getElementById("product-description").textContent =
+        "Ce produit n'existe pas ou n'est plus disponible.";
+      document.getElementById("product-price").textContent = "";
+      document.getElementById("product-specifications").textContent =
+        "Retournez au catalogue pour découvrir nos produits.";
+      document.getElementById("product-add").hidden = true;
+    }
+  </script>
+
+</body>
+</html>
