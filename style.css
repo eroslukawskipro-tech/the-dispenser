@@ -144,7 +144,7 @@ button {
   cursor: pointer;
 }
 
-/* ACCUEIL — HERO CINÉMATOGRAPHIQUE */
+/* ACCUEIL — HERO */
 
 .hero {
   position: relative;
@@ -157,10 +157,9 @@ button {
   isolation: isolate;
   color: var(--white);
   background-color: var(--forest-dark);
-  background-image: none;
 }
 
-/* Image adoucie en arrière-plan */
+/* PHOTO DE FOND */
 
 .hero::before {
   content: "";
@@ -171,11 +170,11 @@ button {
   background-position: center 55%;
   background-size: cover;
   background-repeat: no-repeat;
-  filter: brightness(.57) saturate(.72) blur(2px);
+  filter: brightness(.72) saturate(.82) blur(1px);
   transform: scale(1.025);
 }
 
-/* Voile vert profond */
+/* VOILE VERT — PHOTO ATTÉNUÉE MAIS VISIBLE */
 
 .hero-shade {
   position: absolute;
@@ -184,20 +183,15 @@ button {
   background:
     linear-gradient(
       90deg,
-      rgba(5, 17, 10, .78) 0%,
-      rgba(5, 17, 10, .55) 48%,
-      rgba(5, 17, 10, .62) 100%
+      rgba(5, 17, 10, .65),
+      rgba(5, 17, 10, .38) 50%,
+      rgba(5, 17, 10, .52)
     ),
     linear-gradient(
       0deg,
-      rgba(5, 17, 10, .72) 0%,
-      rgba(5, 17, 10, .35) 45%,
-      rgba(5, 17, 10, .52) 100%
-    ),
-    radial-gradient(
-      ellipse at center,
-      rgba(5, 17, 10, .08) 0%,
-      rgba(5, 17, 10, .38) 100%
+      rgba(5, 17, 10, .58),
+      rgba(5, 17, 10, .20) 50%,
+      rgba(5, 17, 10, .35)
     );
 }
 
@@ -652,12 +646,11 @@ footer a {
   .hero {
     min-height: 620px;
     height: 80vh;
-    background-position: center;
   }
 
   .hero::before {
     background-position: center;
-    filter: brightness(.52) saturate(.68) blur(2px);
+    filter: brightness(.72) saturate(.82) blur(1px);
   }
 
   .hero-inner {
